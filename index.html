@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="要吃什麼"><meta name="theme-color" content="#ffd02e">
+<title>要吃什麼</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffd02e;--ink:#2a0d08;--red:#c9201a;--redtext:#b01510;--card:#fffdf6;--soft:#ffe596;--line:#2a0d0833;--mint:#0b6b62}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#260d0b;--ink:#ffeec2;--redtext:#ffb09a;--card:#3a1713;--soft:#57251e;--line:#ffeec233;--mint:#7fdccb}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+h1,h2,h3,p,dl,dd,ul{margin:0}h1{font-size:32px;line-height:1.1;font-weight:900}h2{font-size:22px;font-weight:900;line-height:1.25}h3{font-size:17px;font-weight:900}
+main{max-width:1000px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 16px}
+section,.g{display:grid;gap:14px}.s{font-size:14px}a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button,.btn{min-height:44px;border:0;border-radius:10px;padding:8px 14px;background:var(--card);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.main,#body .main{background:var(--red);color:#fff}button:disabled{opacity:.55}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+input,select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px}
+label{display:block;font-size:14px;font-weight:700}label>input,label>select{margin-top:3px;font-size:16px;font-weight:400}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}.tog input{width:24px;min-height:24px;margin:0;accent-color:#c9201a}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.row{display:flex;flex-wrap:wrap;gap:8px}
+.f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.f select{padding-inline:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#map{height:42vh;min-height:260px;border-radius:16px;background:var(--card);display:grid;place-content:center;text-align:center;overflow:hidden}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.card{display:block;text-align:start;background:var(--card);border-radius:14px;padding:14px;width:100%;font-weight:400}.card.win{outline:4px solid var(--red)}
+.ok{color:var(--mint);font-weight:700}.no{color:var(--redtext);font-weight:700}
+.panel{background:var(--card);border-radius:14px;padding:16px}.nums{display:flex;gap:28px}.big{font-size:40px;font-weight:900;line-height:1}
+#gift{display:block;width:min(240px,62vw);margin:26px auto 0;overflow:visible}#lid{transform-origin:20% 40%;transition:transform .5s,translate .5s}
+#gift.shake{animation:sh .28s linear infinite}#gift.done #lid{transform:rotate(-14deg);translate:-8px -16px}
+@keyframes sh{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+nav{position:fixed;inset:auto 0 0;background:var(--red);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;max-width:200px;min-height:56px;background:none;color:#fff;border-radius:0}nav button[aria-current=page]{background:#fffdf6;color:#b01510;font-weight:900}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:90dvh;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#1a0503b0}@media(min-width:680px){dialog{margin:auto;border-radius:18px}}
+#body{padding:18px 16px calc(28px + env(safe-area-inset-bottom));display:grid;gap:16px}#body button,#body .btn{background:var(--soft)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}dt{font-weight:700}dd{overflow-wrap:anywhere}
+.rev{border-top:1.5px solid var(--line);padding-top:10px;margin-top:10px}.who{display:flex;align-items:center;gap:8px}.who img{width:28px;height:28px;border-radius:50%}
+#toast{position:fixed;left:50%;bottom:90px;translate:-50% 0;background:#2a0d08;color:#fff;padding:10px 16px;border-radius:10px;z-index:9;width:max-content;max-width:90vw}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="near">
+ <div class="top"><h1>要吃什麼</h1><button id="loc">重新定位</button></div>
+ <div id="map"><p>按「找附近的店」開始</p></div>
+ <p class="s" id="info" role="status"></p>
+ <div class="f" id="filters"></div>
+ <label class="tog"><input type="checkbox" id="f-open" checked>只找現在有開的</label>
+ <button class="main" id="go">找附近的店</button>
+ <button id="three" hidden>幫我挑三家</button>
+ <div id="out" class="g" aria-live="polite"></div>
+ <div id="all" class="g"></div>
+</section>
+<section id="box" hidden>
+ <h1>盲盒抽抽</h1>
+ <svg id="gift" viewBox="0 0 260 220" role="img" aria-label="一個紅色盲盒">
+  <ellipse cx="132" cy="206" rx="108" ry="10" fill="#00000030"/>
+  <path d="M34 84h192l-10 118H44z" fill="#c9201a"/><path d="M160 84h66l-10 118h-62z" fill="#9c1611"/><path d="M34 84h192l-1 14H35z" fill="#5f0c09"/>
+  <circle cx="106" cy="148" r="35" fill="#fffdf6"/><circle cx="106" cy="148" r="27" fill="none" stroke="#dcebe6" stroke-width="4"/><text x="106" y="162" text-anchor="middle" font-size="40" font-weight="900" fill="#b01510">?</text>
+  <g id="lid"><path d="M24 54h212v32H24z" fill="#e23a2f"/><path d="M164 54h72v32h-72z" fill="#b51b15"/><path d="M130 54c-46-6-52-42-28-42 18 0 26 24 28 42 2-18 10-42 28-42 24 0 18 36-28 42z" fill="#fffdf6" stroke="#dcebe6" stroke-width="3"/></g>
+ </svg>
+ <div id="prize" class="g" aria-live="polite"></div>
+ <label>幾公里內<input id="b-km" type="number" min="0.1" max="20" step="0.1" inputmode="decimal" value="1"></label>
+ <label class="tog"><input type="checkbox" id="b-open" checked>只抽現在有開的</label>
+ <button class="main" id="draw">抽一家</button>
+ <p class="s">只抽 Google 評分 4 分以上的店，距離是直線距離。</p>
+</section>
+<section id="log" hidden><h1>吃過的紀錄</h1><div class="nums" id="nums"></div><div class="g" id="logs"></div></section>
+<section id="set" hidden>
+ <h1>設定</h1>
+ <form class="panel g" id="kf"><h2>Google 金鑰</h2><p class="s">金鑰只存在這支手機的瀏覽器，不會上傳到 GitHub。</p>
+ <label>貼上金鑰<input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza 開頭"></label><button class="main">儲存金鑰</button><p class="s" id="kst"></p></form>
+ <div class="panel g"><h2>今天的查詢次數</h2><p><span class="big" id="used"></span> / 30</p><p class="s">每按一次「找附近的店」算一次，盲盒抽完一批才會再查一次。這裡只計算這支手機，真正的上限要在 Google 後台設定。</p></div>
+ <div class="panel g"><h2>備份紀錄</h2><p class="s">紀錄只存在這支手機，建議偶爾備份。備份檔不含金鑰。</p><div class="row"><button id="exp" style="background:var(--soft)">下載備份</button><button id="impb" style="background:var(--soft)">匯入備份</button><input id="imp" type="file" accept=".json,application/json" hidden></div></div>
+</section>
+</main>
+<nav id="nav"><button data-t="near">附近</button><button data-t="box">盲盒</button><button data-t="log">紀錄</button><button data-t="set">設定</button></nav>
+<dialog id="sheet"><div id="body"></div></dialog><div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>/^https:\/\//.test(u||'')?esc(u):'';
+const day=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{toast('手機儲存空間無法使用');return false}};
+const LIMIT=30;
+// mine：以 Google 店家代碼存自己的紀錄；Google 的店家資料依規定不長期保存
+let mine=get('eat-mine',{}),flt={km:'1',food:'',price:'',kind:'',serve:'',seen:'',...get('eat-flt',{})};
+let tab='near',pos=null,map=null,me=null,marks=[],list=[],picks=[],win='',pool=[],poolKey='',prize=null,cur=null,lib=null;
+const cache=new Map();
+
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;($('sheet').open?$('sheet'):document.body).append(t);clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500)}
+const usage=()=>{const u=get('eat-use',{});return u.d===day()?u.n:0};
+const F=[['km','多遠',[['0.5','500 公尺'],['1','1 公里'],['2','2 公里'],['5','5 公里']]],
+['food','想吃',[['','隨便'],...['飯','麵','火鍋','小吃','早餐','日式','韓式','宵夜','甜點飲料'].map(x=>[x,x])]],
+['kind','店型',[['','都可以'],['小吃','小吃'],['餐廳','餐廳']]],
+['price','預算',[['','不限'],['100','100 元內'],['200','200 元內'],['400','400 元內']]],
+['serve','用餐',[['','都可以'],['in','要能內用'],['out','只能外帶的']]],
+['seen','新店老店',[['','都可以'],['new','沒吃過'],['old','吃過的']]]];
+
+// Google
+let loading;
+function loadGoogle(){
+ const key=get('eat-key','');
+ if(!key){go('set');return Promise.reject(Error('請先在設定頁貼上 Google 金鑰'))}
+ return loading??=new Promise((ok,no)=>{
+  window.eatReady=async()=>{try{const[m,p]=await Promise.all([google.maps.importLibrary('maps'),google.maps.importLibrary('places'),google.maps.importLibrary('marker')]);lib={Map:m.Map,Place:p.Place};ok()}catch(e){no(e)}};
+  const s=document.createElement('script');s.async=true;s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&loading=async&callback=eatReady&v=weekly&language=zh-TW&region=TW';
+  s.onerror=()=>{loading=null;s.remove();no(Error('連不上 Google 地圖，請檢查網路'))};document.head.append(s)});
+}
+window.gm_authFailure=()=>{$('kst').textContent='Google 不接受這把金鑰。請確認已綁定帳單、已啟用兩個 API，而且網站限制填的是這個網址：'+location.origin+'/*';go('set');toast('Google 金鑰有問題')};
+const locate=()=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lng:p.coords.longitude}),e=>no(Error(e.code===1?'沒有位置權限。請在瀏覽器設定允許位置，或直接點地圖選位置':'暫時抓不到位置，請再試一次，或直接點地圖選位置')),{enableHighAccuracy:true,timeout:12000,maximumAge:60000}):no(Error('這個瀏覽器不支援定位')));
+const dist=(a,b)=>{const r=Math.PI/180,x=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+function showMap(){
+ const c=pos||{lat:25.0478,lng:121.517};
+ if(!map){$('map').textContent='';map=new lib.Map($('map'),{center:c,zoom:pos?15:12,streetViewControl:false,mapTypeControl:false,fullscreenControl:false,gestureHandling:'greedy',clickableIcons:false});
+  map.addListener('click',e=>{pos={lat:e.latLng.lat(),lng:e.latLng.lng()};mark();toast('已改用你點的位置')})}
+ else map.setCenter(c);
+ mark();
+}
+function mark(){
+ if(!map||!pos)return;
+ me?.setMap(null);me=new google.maps.Marker({map,position:pos,title:'你的位置',zIndex:999,icon:{path:google.maps.SymbolPath.CIRCLE,scale:9,fillColor:'#1a73e8',fillOpacity:1,strokeColor:'#fff',strokeWeight:3}});
+ $('info').textContent='';
+}
+async function ensurePos(force){if(pos&&!force)return;pos=await locate()}
+
+const FIELDS=['id','displayName','formattedAddress','location','rating','userRatingCount','currentOpeningHours','regularOpeningHours','nationalPhoneNumber','paymentOptions','hasTakeout','hasDineIn','priceRange','primaryType','primaryTypeDisplayName','businessStatus','googleMapsURI','googleMapsLinks','reviews'];
+async function search(q,km,open,min){
+ if(usage()>=LIMIT)throw Error('今天已經找了 30 次，明天再用，避免超過免費額度');
+ put('eat-use',{d:day(),n:usage()+1});
+ const dy=km/111.2,dx=dy/Math.cos(pos.lat*Math.PI/180);
+ const req={textQuery:q,fields:FIELDS,locationRestriction:{north:pos.lat+dy,south:pos.lat-dy,east:pos.lng+dx,west:pos.lng-dx},maxResultCount:20,language:'zh-TW',region:'TW'};
+ if(open)req.isOpenNow=true;if(min)req.minRating=min;
+ const{places=[]}=await lib.Place.searchByText(req);
+ const l=places.filter(p=>p.location&&(!p.businessStatus||p.businessStatus==='OPERATIONAL')).map(conv).filter(s=>s.km<=km);
+ for(const s of l)cache.set(s.id,s);return l;
+}
+function conv(p){
+ const at={lat:p.location.lat(),lng:p.location.lng()},pr=p.priceRange,a=p.paymentOptions;
+ return{id:p.id,name:p.displayName||'未命名店家',addr:p.formattedAddress||'',at,km:dist(pos,at),rating:p.rating??null,count:p.userRatingCount??0,hours:p.currentOpeningHours||p.regularOpeningHours||null,phone:p.nationalPhoneNumber||'',
+ nfc:a?.acceptsNFC??null,cash:a?.acceptsCashOnly??null,takeout:p.hasTakeout??null,dine:p.hasDineIn??null,lo:pr?.startPrice?.units??null,hi:pr?.endPrice?.units??null,type:p.primaryTypeDisplayName||'',
+ map:p.googleMapsURI||p.googleMapsLinks?.placeURI,rev:p.googleMapsLinks?.reviewsURI||p.googleMapsURI,reviews:p.reviews||[]};
+}
+function status(s){
+ const ps=s.hours?.periods;if(!ps?.length)return{open:null,text:'沒有營業時間資料'};
+ const d=new Date(),n=d.getDay()*1440+d.getHours()*60+d.getMinutes(),W=10080;let next=W;
+ for(const p of ps){
+  if(!p.close)return{open:true,text:'24 小時營業'};
+  const o=p.open.day*1440+p.open.hour*60+p.open.minute;let c=p.close.day*1440+p.close.hour*60+p.close.minute;if(c<=o)c+=W;
+  for(const x of[n,n+W])if(x>=o&&x<c){const l=c-x;return{open:true,text:l<=45?`快打烊，剩 ${l} 分鐘`:l>1440?'營業中':`營業到 ${pad(p.close.hour)}:${pad(p.close.minute)}`}}
+  next=Math.min(next,(o-n+W)%W);
+ }
+ const t=new Date(+d+next*6e4);return{open:false,text:`休息中，${t.getDate()===d.getDate()?'':'週'+'日一二三四五六'[t.getDay()]+' '}${pad(t.getHours())}:${pad(t.getMinutes())} 開`};
+}
+const V=id=>mine[id]?.visits||[];
+const avoid=id=>V(id).at(-1)?.again===false;
+const only=s=>s.dine===false;
+const ok=s=>!(flt.price&&s.lo!=null&&s.lo>=+flt.price)&&!(flt.serve==='in'&&only(s))&&!(flt.serve==='out'&&!only(s))&&!(flt.seen==='new'&&V(s.id).length)&&!(flt.seen==='old'&&!V(s.id).length);
+const far=k=>k<1?Math.round(k*100)*10+' 公尺':k.toFixed(1)+' 公里';
+const cost=s=>s.lo!=null?`${s.lo}${s.hi!=null?'–'+s.hi:' 以上'} 元`:'';
+const meta=s=>[s.type,far(s.km),only(s)?'只能外帶':'',cost(s)].filter(Boolean).join('・');
+const card=(s,c='')=>{const t=status(s),n=V(s.id).length;return`<button class="card ${c}" data-id="${esc(s.id)}"><h3>${esc(s.name)}</h3><p>${s.rating!=null?`<b>${esc(s.rating)} 分</b>（${esc(s.count)} 則）`:'還沒有評分'}</p><p class="s">${esc(meta(s))}</p><p class="s ${t.open?'ok':t.open===false?'no':''}">${esc(t.text)}</p><p class="s">${n?`吃過 ${n} 次${avoid(s.id)?'，不想再去':''}`:'還沒吃過'}</p></button>`};
+
+function draw(){
+ const l=list.filter(ok),p=picks.map(i=>cache.get(i)).filter(Boolean).sort((a,b)=>(b.id===win)-(a.id===win));
+ $('three').hidden=!l.length;$('three').textContent=p.length?'換三家':'幫我挑三家';
+ $('out').innerHTML=p.length?`<h2>${win?'就吃這家':'這幾家可以'}</h2><div class="cards">${p.map(s=>card(s,s.id===win?'win':'')).join('')}</div>${p.length>1?'<button id="one">還是猶豫，直接幫我選一家</button>':''}`:'';
+ $('all').innerHTML=list.length?`<h2>附近 ${l.length} 家</h2><p class="s">資料來源：Google Maps。一次最多列 20 家，沒有價格資料的店也會顯示。</p><div class="cards">${l.map(s=>card(s)).join('')||'<p>沒有符合的店，放寬條件試試。</p>'}</div>`:'';
+ for(const m of marks)m.setMap(null);marks=[];
+ if(map){const b=new google.maps.LatLngBounds();if(pos)b.extend(pos);
+  for(const s of l){const hit=picks.includes(s.id),m=new google.maps.Marker({map,position:s.at,title:s.name,zIndex:hit?500:1,icon:{path:google.maps.SymbolPath.CIRCLE,scale:hit?15:12,fillColor:hit?'#ffd02e':'#c9201a',fillOpacity:1,strokeColor:'#fff',strokeWeight:2},label:{text:s.rating!=null?s.rating.toFixed(1):'店',color:hit?'#2a0d08':'#fff',fontSize:'11px',fontWeight:'700'}});
+   m.addListener('click',()=>view(s.id));marks.push(m);b.extend(s.at)}
+  if(l.length)map.fitBounds(b,30)}
+}
+function drawLog(){
+ const v=Object.entries(mine).flatMap(([id,m])=>(m.visits||[]).map(x=>({...x,id,label:m.label}))).sort((a,b)=>a.date<b.date?1:-1);
+ $('nums').innerHTML=`<div><div class="big">${v.length}</div>吃過幾次</div><div><div class="big">${new Set(v.map(x=>x.id)).size}</div>去過的店</div>`;
+ $('logs').innerHTML=v.slice(0,300).map(x=>`<div class="panel"><div class="top"><h3>${esc(x.label)}</h3><span class="s">${esc(x.date)}</span></div><p>${esc(x.ate)}</p><p class="s">我給 ${+x.stars} 分，${x.again===false?'不想再去':'會再去'}</p><div class="row" style="margin-top:8px"><a class="btn" style="background:var(--soft)" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.label)}&query_place_id=${encodeURIComponent(x.id)}" target="_blank" rel="noopener">Google 地圖</a><button style="background:var(--soft)" data-del="${esc(x.vid)}" data-p="${esc(x.id)}">刪除</button></div></div>`).join('')||'<p>還沒有紀錄。打開一家店，按「記錄這次吃了什麼」。</p>';
+}
+function drawSet(){$('used').textContent=usage();if(get('eat-key','')&&!$('kst').textContent)$('kst').textContent='已儲存金鑰'}
+function drawPrize(){$('gift').classList.toggle('done',!!prize);$('draw').textContent=prize?'再抽一家':'抽一家';$('prize').innerHTML=prize?`<h2>抽到了</h2>${card(prize)}<p class="s">資料來源：Google Maps</p>`:''}
+function go(t){tab=t;for(const b of $('nav').children){const on=b.dataset.t===t;on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$(b.dataset.t).hidden=!on}if(t==='log')drawLog();if(t==='set')drawSet();scrollTo(0,0)}
+
+async function run(b,txt,fn){const o=b.textContent;b.disabled=true;b.textContent=txt;try{await fn()}catch(e){console.error(e);const m=String(e?.message||e);toast(/[\u4e00-\u9fff]/.test(m)?m:/quota|RESOURCE_EXHAUSTED|429/i.test(m)?'已達 Google 設定的查詢上限，明天再試':/denied|PERMISSION|not authorized|403|API key/i.test(m)?'Google 拒絕查詢，請檢查金鑰限制和 Places API (New) 是否啟用':'查詢失敗：'+m.slice(0,120))}b.disabled=false;if(b.textContent===txt)b.textContent=o}
+$('go').onclick=()=>run($('go'),'正在找店',async()=>{
+ await loadGoogle();try{await ensurePos()}catch(e){showMap();throw e}
+ showMap();picks=[];win='';
+ list=(await search([flt.food,flt.kind].filter(Boolean).join(' ')||'小吃 餐廳 美食',+flt.km,$('f-open').checked)).sort((a,b)=>a.km-b.km);
+ draw();$('info').textContent=list.length?'':'這個範圍沒找到店，試試放遠一點。';
+});
+$('loc').onclick=()=>run($('loc'),'定位中',async()=>{await loadGoogle();try{await ensurePos(true)}catch(e){showMap();throw e}showMap();toast('位置已更新，再按一次找附近的店')});
+$('three').onclick=()=>{const l=list.filter(s=>ok(s)&&!avoid(s.id)),cut=new Date();cut.setDate(cut.getDate()-3);
+ picks=l.map(s=>[Math.random()*(picks.includes(s.id)?.05:1)*((V(s.id).at(-1)?.date||'')>=day(cut)?.2:1),s.id]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);win='';if(!picks.length)toast('沒有可以推薦的店，放寬條件試試');draw();$('out').scrollIntoView({block:'start'})};
+$('draw').onclick=()=>run($('draw'),'抽獎中',async()=>{
+ const km=+$('b-km').value,open=$('b-open').checked;if(!(km>=.1&&km<=20))throw Error('公里數請填 0.1 到 20');
+ const old=prize?.id;prize=null;$('gift').classList.remove('done');$('prize').textContent='';$('gift').classList.add('shake');
+ try{
+  await loadGoogle();await ensurePos();
+  const key=[km,open,pos.lat,pos.lng].join(),good=()=>pool.filter(s=>s.id!==old&&!avoid(s.id)&&!(open&&status(s).open===false));
+  if(key!==poolKey||!good().length){const q=['小吃','餐廳','麵','飯','火鍋','日式料理','美食'];pool=(await search(q[Math.floor(Math.random()*q.length)],km,open,4)).filter(s=>s.rating>=4);poolKey=key}
+  else await new Promise(r=>setTimeout(r,800));
+  const l=good();prize=l[Math.floor(Math.random()*l.length)]||null;pool=pool.filter(s=>s!==prize);
+  if(!prize)throw Error('這次沒抽到符合的店，再抽一次或把範圍放大');
+ }finally{$('gift').classList.remove('shake');drawPrize()}
+});
+
+const pop=h=>{$('body').innerHTML=h;if(!$('sheet').open)$('sheet').showModal();$('sheet').scrollTop=0};
+const rev=r=>{const a=r.authorAttribution||{};return`<div class="rev"><div class="who">${url(a.photoURI)?`<img src="${url(a.photoURI)}" alt="" referrerpolicy="no-referrer">`:''}<span class="s">${url(a.uri)?`<a href="${url(a.uri)}" target="_blank" rel="noopener">${esc(a.displayName)}</a>`:esc(a.displayName||'Google 使用者')}・<b>${esc(r.rating)} 分</b>・${esc(r.relativePublishTimeDescription)}</span></div><p>${esc(r.text||'（沒有文字）')}</p>${url(r.googleMapsURI)?`<a class="s" href="${url(r.googleMapsURI)}" target="_blank" rel="noopener">在 Google 地圖看這則</a>`:''}</div>`};
+function pay(s){const m=mine[s.id];if(m?.pay)return(m.pay==='y'?'可以':'不行')+(m.payNote?'：'+m.payNote:'')+'（我填的）';if(s.cash===true)return'只收現金';if(s.nfc===true)return'可以感應支付';if(s.nfc===false)return'不能感應支付，其他方式不知道';return'不知道'}
+function view(id){
+ const s=cache.get(id);if(!s)return;cur=id;const t=status(s),R=[...s.reviews].sort((a,b)=>(b.publishTime||0)-(a.publishTime||0)),bad=R.filter(r=>r.rating<=3),good=R.filter(r=>r.rating>3);
+ pop(`<div class="top"><h2>${esc(s.name)}</h2><button data-a="close">關閉</button></div>
+ <div><p>${s.rating!=null?`<b>${esc(s.rating)} 分</b>（${esc(s.count)} 則評論）`:'還沒有評分'}</p><p>${esc(meta(s))}</p><p class="${t.open?'ok':t.open===false?'no':''}">${esc(t.text)}</p></div>
+ <div class="two">${url(s.map)?`<a class="btn" href="${url(s.map)}" target="_blank" rel="noopener">Google 地圖</a>`:''}${url(s.rev)?`<a class="btn" href="${url(s.rev)}" target="_blank" rel="noopener">Google 評論</a>`:''}</div>
+ <dl><dt>行動支付</dt><dd>${esc(pay(s))}</dd><dt>電話</dt><dd>${s.phone?`<a href="tel:${esc(s.phone.replace(/[^\d+]/g,''))}">${esc(s.phone)}</a>`:'沒有資料'}</dd><dt>外帶</dt><dd>${only(s)?'只能外帶':s.takeout===true?'可以':s.takeout===false?'不行':'不知道'}</dd><dt>地址</dt><dd>${esc(s.addr||'沒有資料')}</dd></dl>
+ <details><summary>一週營業時間</summary>${(s.hours?.weekdayDescriptions||['沒有資料']).map(x=>`<p class="s">${esc(x)}</p>`).join('')}</details>
+ <button class="main" data-a="ate">記錄這次吃了什麼</button>
+ ${V(id).length?`<div><h3>我吃過的</h3>${V(id).map(v=>`<p>${esc(v.date)} ${esc(v.ate)}，${+v.stars} 分，${v.again===false?'不想再去':'會再去'}</p>`).join('')}</div>`:''}
+ <div><h3>避雷：3 分以下的評論</h3>${bad.map(rev).join('')||'<p>Google 提供的這幾則裡沒有低分，不代表沒有負評。</p>'}</div>
+ <div><h3>大家怎麼說</h3>${good.map(rev).join('')||'<p>沒有資料。</p>'}</div>
+ <p class="s">Google 最多提供 5 則它認為最相關的評論，這裡由新到舊排列。想看最低評價，按上面的「Google 評論」，排序改成「評分最低」。資料來源：Google Maps。</p>
+ <form id="pf" class="g"><h3>我知道的行動支付</h3><div class="two"><label>能不能用<select id="p-pay">${[['','不知道'],['y','可以'],['n','不行']].map(([a,b])=>`<option value="${a}"${a===(mine[id]?.pay||'')?' selected':''}>${b}</option>`).join('')}</select></label><label>哪幾種<input id="p-note" placeholder="LINE Pay" value="${esc(mine[id]?.payNote)}"></label></div><button>儲存支付方式</button></form>`);
+}
+function form(){pop(`<h2>記錄這次吃了什麼</h2><form id="vf" class="g"><label>幫這家店取個好認的名字<input id="v-label" required maxlength="60" placeholder="例如：巷口麵店" value="${esc(mine[cur]?.label)}"></label><label>點了什麼<input id="v-ate" required maxlength="200"></label><div class="two"><label>幾分<select id="v-stars">${[5,4,3,2,1].map(n=>`<option value="${n}"${n===4?' selected':''}>${n} 分</option>`).join('')}</select></label><label>還會再去嗎<select id="v-again"><option value="y">會再去</option><option value="n">不想再去</option></select></label></div><label>日期（不填就是今天）<input type="date" id="v-date"></label><button class="main">儲存紀錄</button><button type="button" data-a="back">取消</button></form>`)}
+const store=n=>{if(!put('eat-mine',n))return false;mine=n;return true};
+const refresh=()=>{draw();if(prize)drawPrize()};
+
+$('filters').innerHTML=F.map(([k,l,o])=>`<label>${l}<select id="f-${k}" data-k="${k}">${o.map(([a,b])=>`<option value="${a}"${a===flt[k]?' selected':''}>${b}</option>`).join('')}</select></label>`).join('');
+const stale=()=>{if(list.length)$('info').textContent='條件改了，按「找附近的店」重新找。'};
+$('filters').onchange=e=>{const k=e.target.dataset.k;flt[k]=e.target.value;put('eat-flt',flt);if(['km','food','kind'].includes(k))stale();else{picks=[];win='';draw()}};
+$('f-open').onchange=stale;
+$('nav').onclick=e=>{const t=e.target.closest('button')?.dataset.t;if(t)go(t)};
+document.querySelector('main').addEventListener('click',e=>{
+ if(e.target.id==='one'){win=picks[Math.floor(Math.random()*picks.length)];draw();return}
+ const c=e.target.closest('[data-id]');if(c)return view(c.dataset.id);
+ const d=e.target.closest('[data-del]');if(!d)return;
+ if(!d.dataset.sure){d.dataset.sure=1;d.textContent='再按一次確定刪除';return}
+ const m=mine[d.dataset.p];if(store({...mine,[d.dataset.p]:{...m,visits:m.visits.filter(v=>v.vid!==d.dataset.del)}})){drawLog();refresh()}
+});
+$('sheet').onclick=e=>{if(e.target===$('sheet')){if(!$('vf'))$('sheet').close();return}const a=e.target.closest('[data-a]')?.dataset.a;if(a==='close')$('sheet').close();if(a==='ate')form();if(a==='back')view(cur)};
+$('sheet').addEventListener('submit',e=>{e.preventDefault();const m=mine[cur]||{};let n;
+ if(e.target.id==='vf')n={...m,label:$('v-label').value.trim(),visits:[...(m.visits||[]),{vid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:$('v-date').value||day(),ate:$('v-ate').value.trim(),stars:+$('v-stars').value,again:$('v-again').value==='y'}].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)};
+ else n={...m,pay:$('p-pay').value,payNote:$('p-note').value.trim()};
+ if(store({...mine,[cur]:n})){view(cur);refresh();toast('已儲存')}});
+$('kf').onsubmit=e=>{e.preventDefault();const k=$('key').value.trim();if(!/^[\w-]{30,}$/.test(k))return toast('金鑰看起來不完整，請重新複製');if(put('eat-key',k))location.reload()};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'eat',v:1,mine},null,1)],{type:'application/json'}));a.download='要吃什麼備份-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+$('impb').onclick=()=>$('imp').click();
+$('imp').onchange=async()=>{try{const d=JSON.parse(await $('imp').files[0].text());if(d.app!=='eat'||!d.mine||typeof d.mine!=='object')throw 0;const n={...mine};let c=0;
+ for(const[id,m]of Object.entries(d.mine)){const o=n[id]||{},have=new Set((o.visits||[]).map(v=>v.vid)),add=(Array.isArray(m.visits)?m.visits:[]).filter(v=>v?.vid&&!have.has(v.vid));c+=add.length;n[id]={...m,...o,visits:[...(o.visits||[]),...add].sort((a,b)=>a.date<b.date?-1:1)}}
+ if(store(n)){refresh();toast(`匯入 ${c} 筆紀錄`)}}catch{toast('這不是備份檔')}$('imp').value=''};
+go(get('eat-key','')?'near':'set');
+}
+</script>
+</body>
+</html>
