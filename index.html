@@ -6,51 +6,53 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="要吃什麼"><meta name="theme-color" content="#ffd02e">
+<meta name="apple-mobile-web-app-title" content="要吃什麼"><meta name="theme-color" content="#ff8fa0">
 <title>要吃什麼</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
-:root{color-scheme:light;--bg:#ffd02e;--ink:#2a0d08;--red:#c9201a;--redtext:#b01510;--card:#fffdf6;--soft:#ffe596;--line:#2a0d0833;--mint:#0b6b62}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#260d0b;--ink:#ffeec2;--redtext:#ffb09a;--card:#3a1713;--soft:#57251e;--line:#ffeec233;--mint:#7fdccb}}
+:root{color-scheme:light;--bg:#ffe8ea;--ink:#4b2a30;--red:#d63d58;--redtext:#c22f4b;--card:#fff;--soft:#fff0c2;--line:#4b2a3026;--mint:#17766a;--shade:0 3px 12px #d63d581f;--stripe:#ff8fa0;--stripe2:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#2d1a20;--ink:#ffe9ec;--red:#d63d58;--redtext:#ffa3b1;--card:#43282f;--soft:#5d3a40;--line:#ffe9ec2e;--mint:#8fe0d0;--shade:none;--stripe:#b34b60;--stripe2:#f3d5da}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Huninn,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 h1,h2,h3,p,dl,dd,ul{margin:0}h1{font-size:32px;line-height:1.1;font-weight:900}h2{font-size:22px;font-weight:900;line-height:1.25}h3{font-size:17px;font-weight:900}
-main{max-width:1000px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 16px}
+main{max-width:1000px;margin:auto;padding:16px}
 section,.g{display:grid;gap:14px}.s{font-size:14px}a{color:inherit}
 button,input,select{font:inherit;color:inherit}
-button,.btn{min-height:44px;border:0;border-radius:10px;padding:8px 14px;background:var(--card);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button,.btn{min-height:44px;border:0;border-radius:999px;padding:8px 16px;background:var(--card);box-shadow:var(--shade);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .main,#body .main{background:var(--red);color:#fff}button:disabled{opacity:.55}
 :focus-visible{outline:3px solid var(--mint);outline-offset:2px}
-input,select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px}
+input,select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:8px 10px}
 label{display:block;font-size:14px;font-weight:700}label>input,label>select{margin-top:3px;font-size:16px;font-weight:400}
-.tog{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}.tog input{width:24px;min-height:24px;margin:0;accent-color:#c9201a}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}.tog input{width:24px;min-height:24px;margin:0;accent-color:#d63d58}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}.row{display:flex;flex-wrap:wrap;gap:8px}
 .f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.f select{padding-inline:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#map{height:42vh;min-height:260px;border-radius:16px;background:var(--card);display:grid;place-content:center;text-align:center;overflow:hidden}
+#map{height:42vh;min-height:260px;border-radius:22px;border:4px solid var(--card);box-shadow:var(--shade);background:var(--card);display:grid;place-content:center;text-align:center;overflow:hidden}
 .cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
-.card{display:block;text-align:start;background:var(--card);border-radius:14px;padding:14px;width:100%;font-weight:400}.card.win{outline:4px solid var(--red)}
+.card{display:block;text-align:start;background:var(--card);border-radius:20px;padding:16px;width:100%;font-weight:400}.card.win{outline:4px solid var(--red)}
 .ok{color:var(--mint);font-weight:700}.no{color:var(--redtext);font-weight:700}
-.panel{background:var(--card);border-radius:14px;padding:16px}.nums{display:flex;gap:28px}.big{font-size:40px;font-weight:900;line-height:1}
+.panel{background:var(--card);box-shadow:var(--shade);border-radius:20px;padding:16px}.nums{display:flex;gap:28px}.big{font-size:40px;font-weight:900;line-height:1}
 #gift{display:block;width:min(240px,62vw);margin:26px auto 0;overflow:visible}#lid{transform-origin:20% 40%;transition:transform .5s,translate .5s}
 #gift.shake{animation:sh .28s linear infinite}#gift.done #lid{transform:rotate(-14deg);translate:-8px -16px}
 @keyframes sh{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
 .pace{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.pace legend{font-size:14px;font-weight:700;padding:0;margin-bottom:3px}
-.pace label{position:relative;background:var(--card);border-radius:12px;padding:12px;cursor:pointer;border:3px solid transparent}.pace input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.pace b{display:block;font-size:16px}.pace span{font-weight:400}
+.pace label{position:relative;background:var(--card);border-radius:20px;padding:12px 14px;cursor:pointer;border:3px solid transparent;box-shadow:var(--shade)}.pace input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.pace b{display:block;font-size:16px}.pace span{font-weight:400}
 .pace label:has(:checked){border-color:var(--red)}.pace label:has(:focus-visible){outline:3px solid var(--mint);outline-offset:2px}
-nav{position:fixed;inset:auto 0 0;background:var(--red);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{flex:1;max-width:200px;min-height:56px;background:none;color:#fff;border-radius:0}nav button[aria-current=page]{background:#fffdf6;color:#b01510;font-weight:900}
-dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:90dvh;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:#1a0503b0}@media(min-width:680px){dialog{margin:auto;border-radius:18px}}
-#body{padding:18px 16px calc(28px + env(safe-area-inset-bottom));display:grid;gap:16px}#body button,#body .btn{background:var(--soft)}
+nav{position:fixed;inset:auto 0 0;background:var(--card);box-shadow:0 -3px 14px #d63d5824;display:flex;justify-content:center;gap:2px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:180px;min-height:46px;background:none;box-shadow:none;padding:4px}nav button[aria-current=page]{background:var(--red);color:#fff}
+.awn{height:calc(46px + env(safe-area-inset-top));background:repeating-linear-gradient(90deg,var(--stripe) 0 26px,var(--stripe2) 26px 52px);-webkit-mask:radial-gradient(circle at 50% calc(100% - 13px),#000 12.6px,#0000 13px) 0 0/26px 100% repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 13px) no-repeat;mask:radial-gradient(circle at 50% calc(100% - 13px),#000 12.6px,#0000 13px) 0 0/26px 100% repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 13px) no-repeat}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:90dvh;margin:auto auto 0;border-radius:26px 26px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#4b2a3099}@media(min-width:680px){dialog{margin:auto;border-radius:18px}}
+#body{padding:18px 16px calc(28px + env(safe-area-inset-bottom));display:grid;gap:16px}#body button,#body .btn{background:var(--soft);box-shadow:none}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}dt{font-weight:700}dd{overflow-wrap:anywhere}
 .rev{border-top:1.5px solid var(--line);padding-top:10px;margin-top:10px}.who{display:flex;align-items:center;gap:8px}.who img{width:28px;height:28px;border-radius:50%}
-#toast{position:fixed;left:50%;bottom:90px;translate:-50% 0;background:#2a0d08;color:#fff;padding:10px 16px;border-radius:10px;z-index:9;width:max-content;max-width:90vw}
+#toast{position:fixed;left:50%;bottom:90px;translate:-50% 0;background:#4b2a30;color:#fff;padding:10px 16px;border-radius:10px;z-index:9;width:max-content;max-width:90vw}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="awn" aria-hidden="true"></div>
 <main>
 <section id="near">
  <div class="top"><h1>要吃什麼</h1><button id="loc">重新定位</button></div>
@@ -66,10 +68,10 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}dt{font-we
 <section id="box" hidden>
  <h1>盲盒抽抽</h1>
  <svg id="gift" viewBox="0 0 260 220" role="img" aria-label="一個紅色盲盒">
-  <ellipse cx="132" cy="206" rx="108" ry="10" fill="#00000030"/>
-  <path d="M34 84h192l-10 118H44z" fill="#c9201a"/><path d="M160 84h66l-10 118h-62z" fill="#9c1611"/><path d="M34 84h192l-1 14H35z" fill="#5f0c09"/>
-  <circle cx="106" cy="148" r="35" fill="#fffdf6"/><circle cx="106" cy="148" r="27" fill="none" stroke="#dcebe6" stroke-width="4"/><text x="106" y="162" text-anchor="middle" font-size="40" font-weight="900" fill="#b01510">?</text>
-  <g id="lid"><path d="M24 54h212v32H24z" fill="#e23a2f"/><path d="M164 54h72v32h-72z" fill="#b51b15"/><path d="M130 54c-46-6-52-42-28-42 18 0 26 24 28 42 2-18 10-42 28-42 24 0 18 36-28 42z" fill="#fffdf6" stroke="#dcebe6" stroke-width="3"/></g>
+  <ellipse cx="132" cy="206" rx="108" ry="10" fill="#d63d5826"/>
+  <path d="M34 84h192l-10 118H44z" fill="#ff7d90"/><path d="M160 84h66l-10 118h-62z" fill="#ee6179"/><path d="M34 84h192l-1 14H35z" fill="#b83a52"/>
+  <circle cx="106" cy="148" r="35" fill="#ffffff"/><circle cx="106" cy="148" r="27" fill="none" stroke="#fff0c2" stroke-width="4"/><text x="106" y="162" text-anchor="middle" font-size="40" font-weight="900" fill="#d63d58">?</text>
+  <g id="lid"><path d="M24 54h212v32H24z" fill="#ff9aa9"/><path d="M164 54h72v32h-72z" fill="#f57c90"/><path d="M130 54c-46-6-52-42-28-42 18 0 26 24 28 42 2-18 10-42 28-42 24 0 18 36-28 42z" fill="#ffd86b" stroke="#ffc53d" stroke-width="3"/></g>
  </svg>
  <div id="prize" class="g" aria-live="polite"></div>
  <div class="f"><label>幾公里內<input id="b-km" type="number" min="0.1" max="20" step="0.1" inputmode="decimal" value="1"></label><label>一個人預算<select id="b-price"></select></label><label>想吃<select id="b-food"></select></label></div>
@@ -80,8 +82,8 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}dt{font-we
  <p class="s">只抽 Google 評分 3.5 分以上的店，距離是直線距離。選了預算會先抽價格符合的店，沒有的話才抽沒標價格的店。</p>
 </section>
 <section id="quiz" hidden><h1>現在想吃什麼？</h1><div id="qz" class="g"></div></section>
-<style>.opt{justify-content:start!important;text-align:start!important;min-height:58px!important;font-size:17px}.bar{height:10px;border-radius:5px;background:var(--card);overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
-.res{background:var(--red);color:#fff;border-radius:18px;padding:24px 20px;text-align:center;display:grid;gap:8px;justify-items:center}.res b{display:grid;place-items:center;width:128px;height:128px;border-radius:50%;background:#fffdf6;color:#b01510;box-shadow:inset 0 0 0 9px #dcebe6,0 6px 0 #0000003d;font-size:36px;font-weight:900;line-height:1.1}</style>
+<style>.opt{border-radius:20px!important;justify-content:start!important;text-align:start!important;min-height:58px!important;font-size:17px}.bar{height:10px;border-radius:5px;background:var(--card);overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.res{background:linear-gradient(160deg,#ffd9a8,#ffb3c0);color:#4b2a30;border-radius:28px;padding:24px 20px;text-align:center;display:grid;gap:8px;justify-items:center}.res b{display:grid;place-items:center;width:128px;height:128px;border-radius:50%;background:#fff;color:#c22f4b;box-shadow:inset 0 0 0 9px #fff0c2,0 6px 14px #d63d5840;font-size:36px;font-weight:900;line-height:1.1}</style>
 <section id="log" hidden><h1>吃過的紀錄</h1><div class="nums" id="nums"></div><div class="g" id="logs"></div></section>
 <section id="set" hidden>
  <h1>設定</h1>
@@ -198,7 +200,7 @@ function draw(){
  $('all').innerHTML=list.length?`<h2>附近 ${l.length} 家</h2><p class="s">資料來源：Google Maps。一次最多列 20 家，沒有價格資料的店也會顯示。${flt.price==='100'?'Google 常把便宜的店標成 1–200 元，所以這些店也會列出。':''}${$('f-open').checked&&list.some(shut)?`已隱藏 ${list.filter(shut).length} 家即將打烊或已打烊的店。`:''}</p><div class="cards">${l.map(s=>card(s)).join('')||'<p>沒有符合的店，放寬條件試試。</p>'}</div>`:'';
  for(const m of marks)m.setMap(null);marks=[];
  if(map){const b=new google.maps.LatLngBounds();if(pos)b.extend(pos);
-  for(const s of l){const hit=picks.includes(s.id),m=new google.maps.Marker({map,position:s.at,title:s.name,zIndex:hit?500:1,icon:{path:google.maps.SymbolPath.CIRCLE,scale:hit?15:12,fillColor:hit?'#ffd02e':'#c9201a',fillOpacity:1,strokeColor:'#fff',strokeWeight:2},label:{text:s.rating!=null?s.rating.toFixed(1):'店',color:hit?'#2a0d08':'#fff',fontSize:'11px',fontWeight:'700'}});
+  for(const s of l){const hit=picks.includes(s.id),m=new google.maps.Marker({map,position:s.at,title:s.name,zIndex:hit?500:1,icon:{path:google.maps.SymbolPath.CIRCLE,scale:hit?15:12,fillColor:hit?'#ffd86b':'#d63d58',fillOpacity:1,strokeColor:'#fff',strokeWeight:2},label:{text:s.rating!=null?s.rating.toFixed(1):'店',color:hit?'#4b2a30':'#fff',fontSize:'11px',fontWeight:'700'}});
    m.addListener('click',()=>view(s.id));marks.push(m);b.extend(s.at)}
   if(l.length)map.fitBounds(b,30)}
 }
