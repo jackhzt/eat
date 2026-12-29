@@ -98,13 +98,13 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{toast('手機儲存空間無法使用');return false}};
 const LIMIT=30;
 // mine：以 Google 店家代碼存自己的紀錄；Google 的店家資料依規定不長期保存
-let mine=get('eat-mine',{}),flt={km:'1',food:'',price:'',kind:'',serve:'',seen:'',...get('eat-flt',{})};if(flt.price==='100')flt.price='200';
+let mine=get('eat-mine',{}),flt={km:'1',food:'',price:'',kind:'',serve:'',seen:'',...get('eat-flt',{})};
 let tab='near',pos=null,map=null,me=null,marks=[],list=[],picks=[],win='',pool=[],poolKey='',prize=null,cur=null,lib=null;
 const cache=new Map();
 
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;($('sheet').open?$('sheet'):document.body).append(t);clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500)}
 const usage=()=>{const u=get('eat-use',{});return u.d===day()?u.n:0};
-const PRICE=[['','不限'],['200','200 元內'],['400','400 元內'],['600','600 元內'],['1000','1000 元內']];
+const PRICE=[['','不限'],['100','100 元以下'],['200','200 元內'],['400','400 元內'],['600','600 元內'],['1000','1000 元內']];
 const FOOD=['飯','麵','火鍋','小吃','早餐','日式','韓式','宵夜','甜點飲料'];
 const F=[['km','多遠',[['0.5','500 公尺'],['1','1 公里'],['2','2 公里'],['5','5 公里']]],
 ['food','想吃',[['','隨便'],...FOOD.map(x=>[x,x])]],
@@ -171,7 +171,9 @@ function status(s){
 const V=id=>mine[id]?.visits||[];
 const avoid=id=>V(id).at(-1)?.again===false;
 const only=s=>s.dine===false;
-const pricey=(s,m)=>!!m&&s.lo!=null&&(s.hi!=null?s.hi>+m:s.lo>=+m);
+// Google 常把便宜的店標成 1–200 元，所以選 100 元以下時保留這一級
+const pricey=(s,m)=>!!m&&s.lo!=null&&(s.lo>=+m||(s.hi!=null&&s.hi>(m==='100'?200:+m)));
+const sure=(s,m)=>s.hi!=null&&s.hi<=+m;
 const shut=s=>{const t=status(s);return t.soon||t.open===false};
 const ok=s=>!pricey(s,flt.price)&&!($('f-open').checked&&shut(s))&&!(flt.serve==='in'&&only(s))&&!(flt.serve==='out'&&!only(s))&&!(flt.seen==='new'&&V(s.id).length)&&!(flt.seen==='old'&&!V(s.id).length);
 const far=k=>k<1?Math.round(k*100)*10+' 公尺':k.toFixed(1)+' 公里';
@@ -183,7 +185,7 @@ function draw(){
  const l=list.filter(ok),p=picks.map(i=>cache.get(i)).filter(Boolean).sort((a,b)=>(b.id===win)-(a.id===win));
  $('three').hidden=!l.length;$('three').textContent=p.length?'換三家':'幫我挑三家';
  $('out').innerHTML=p.length?`<h2>${win?'就吃這家':'這幾家可以'}</h2><div class="cards">${p.map(s=>card(s,s.id===win?'win':'')).join('')}</div>${p.length>1?'<button id="one">還是猶豫，直接幫我選一家</button>':''}`:'';
- $('all').innerHTML=list.length?`<h2>附近 ${l.length} 家</h2><p class="s">資料來源：Google Maps。一次最多列 20 家，沒有價格資料的店也會顯示。${$('f-open').checked&&list.some(shut)?`已隱藏 ${list.filter(shut).length} 家即將打烊或已打烊的店。`:''}</p><div class="cards">${l.map(s=>card(s)).join('')||'<p>沒有符合的店，放寬條件試試。</p>'}</div>`:'';
+ $('all').innerHTML=list.length?`<h2>附近 ${l.length} 家</h2><p class="s">資料來源：Google Maps。一次最多列 20 家，沒有價格資料的店也會顯示。${flt.price==='100'?'Google 常把便宜的店標成 1–200 元，所以這些店也會列出。':''}${$('f-open').checked&&list.some(shut)?`已隱藏 ${list.filter(shut).length} 家即將打烊或已打烊的店。`:''}</p><div class="cards">${l.map(s=>card(s)).join('')||'<p>沒有符合的店，放寬條件試試。</p>'}</div>`:'';
  for(const m of marks)m.setMap(null);marks=[];
  if(map){const b=new google.maps.LatLngBounds();if(pos)b.extend(pos);
   for(const s of l){const hit=picks.includes(s.id),m=new google.maps.Marker({map,position:s.at,title:s.name,zIndex:hit?500:1,icon:{path:google.maps.SymbolPath.CIRCLE,scale:hit?15:12,fillColor:hit?'#ffd02e':'#c9201a',fillOpacity:1,strokeColor:'#fff',strokeWeight:2},label:{text:s.rating!=null?s.rating.toFixed(1):'店',color:hit?'#2a0d08':'#fff',fontSize:'11px',fontWeight:'700'}});
@@ -196,7 +198,7 @@ function drawLog(){
  $('logs').innerHTML=v.slice(0,300).map(x=>`<div class="panel"><div class="top"><h3>${esc(x.label)}</h3><span class="s">${esc(x.date)}</span></div><p>${esc(x.ate)}</p><p class="s">我給 ${+x.stars} 分，${x.again===false?'不想再去':'會再去'}</p><div class="row" style="margin-top:8px"><a class="btn" style="background:var(--soft)" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.label)}&query_place_id=${encodeURIComponent(x.id)}" target="_blank" rel="noopener">Google 地圖</a><button style="background:var(--soft)" data-del="${esc(x.vid)}" data-p="${esc(x.id)}">刪除</button></div></div>`).join('')||'<p>還沒有紀錄。打開一家店，按「記錄這次吃了什麼」。</p>';
 }
 function drawSet(){$('used').textContent=usage();if(get('eat-key','')&&!$('kst').textContent)$('kst').textContent='已儲存金鑰'}
-function drawPrize(){$('gift').classList.toggle('done',!!prize);$('draw').textContent=prize?'再抽一家':'抽一家';$('prize').innerHTML=prize?`<h2>抽到了</h2>${card(prize)}${$('b-price').value&&prize.lo==null?'<p>這家在 Google 上沒有價格資料，去之前先看一下菜單。</p>':''}<p class="s">資料來源：Google Maps</p>`:''}
+function drawPrize(){$('gift').classList.toggle('done',!!prize);$('draw').textContent=prize?'再抽一家':'抽一家';$('prize').innerHTML=prize?`<h2>抽到了</h2>${card(prize)}${$('b-price').value&&prize.lo==null?'<p>這家在 Google 上沒有價格資料，去之前先看一下菜單。</p>':$('b-price').value==='100'&&!sure(prize,100)?'<p>Google 只標了價格範圍，不一定有 100 元以下的餐點，去之前先看一下菜單。</p>':''}<p class="s">資料來源：Google Maps</p>`:''}
 // 心理測驗：每個答案替幾種食物加分
 const Q=[
 ['你現在的電量剩多少？',['滿格，想出門晃晃',{小吃:2,韓式:1}],['一半，正常發揮',{飯:2,日式:1}],['快沒電，需要補血',{麵:2,火鍋:1}],['已經關機，只剩靈魂',{宵夜:2,甜點飲料:1,早餐:1}]],
@@ -233,7 +235,7 @@ $('draw').onclick=()=>run($('draw'),'抽獎中',async()=>{
  const old=prize?.id;prize=null;$('gift').classList.remove('done');$('prize').textContent='';$('gift').classList.add('shake');
  try{
   await loadGoogle();await ensurePos();
-  const key=[km,open,food,pos.lat,pos.lng].join(),good=()=>{const a=pool.filter(s=>s.id!==old&&!avoid(s.id)&&!(open&&shut(s))&&!pricey(s,max)),b=a.filter(s=>s.lo!=null);return max&&b.length?b:a};
+  const key=[km,open,food,pos.lat,pos.lng].join(),good=()=>{const a=pool.filter(s=>s.id!==old&&!avoid(s.id)&&!(open&&shut(s))&&!pricey(s,max)),b=a.filter(s=>s.lo!=null),c=a.filter(s=>sure(s,max));return max?(c.length?c:b.length?b:a):a};
   if(key!==poolKey||!good().length){const q=['小吃','餐廳','麵','飯','火鍋','日式料理','美食'];pool=(await search(food||q[Math.floor(Math.random()*q.length)],km,open,4)).filter(s=>s.rating>=4);poolKey=key}
   else await new Promise(r=>setTimeout(r,800));
   const l=good();prize=l[Math.floor(Math.random()*l.length)]||null;pool=pool.filter(s=>s!==prize);
