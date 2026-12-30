@@ -273,7 +273,7 @@ const BANK=[
  ['如果可以瞬間移動？','朋友家','沒去過的城市','自己的床上','還沒散場的演唱會'],
  ['選一張票？','團體優惠票','單人單程票','按摩券','午夜場電影票'],
  ['週末剩最後兩小時，你會？','再約一攤','去逛一間小店','提早洗澡躺平','假裝明天不會來']],
-[[{飯:3},{麵:3,火鍋:1},{甜點飲料:2,小吃:1},{韓式:3}],
+[[{飯:1,火鍋:1,麵:1},{麵:1,火鍋:1,日式:1},{甜點飲料:2,小吃:1},{韓式:2,宵夜:1}],
  ['肚子傳來一則訊息，它說？','「我要吃飽」','「給我熱湯」','「只是嘴饞」','「來點刺激的」'],
  ['你的胃現在是哪種員工？','等著領便當','想喝口熱的再上工','在茶水間晃來晃去','想做一件大事'],
  ['幫肚子取一個隊名？','扎實隊','暖胃隊','點心隊','火力全開隊'],
@@ -287,7 +287,9 @@ const BANK=[
  ['這一餐像哪一種禮物？','手織圍巾','拳擊手套','包裝很美的小盒子','整人玩具'],
  ['吃飽走出店門，你希望？','慢慢走回家','想大叫一聲','覺得世界變安靜','立刻計畫下一攤'],
  ['如果這一餐要發限動，標題是？','老樣子','今天的我很猛','給自己的時間','卡路里不算數']]];
-const R={飯:['踏實補給型','你需要的不是驚喜，是一碗飯和配菜帶來的安心感。','先把自己餵飽，其他事情晚點再說。'],麵:['慢慢回血型','有點累了，熱熱的一碗麵最能把你接回來。','不用說話，低頭吃麵就好。'],火鍋:['需要溫度型','你想要的是熱氣和陪伴，煮著煮著心就鬆了。','今天適合把想吃的全部丟進鍋裡。'],小吃:['自由探索型','不想被一道菜綁住，這個吃一點、那個吃一點最開心。','跟著味道走，今天的路線你自己決定。'],早餐:['重新開機型','簡單、熟悉、有蛋香，讓今天重來一次。','別想太複雜，一份蛋餅就能修好很多事。'],日式:['安靜享受型','你想要乾淨俐落的味道，和一點自己的空間。','今天適合坐在吧台，慢慢吃。'],韓式:['釋放壓力型','心裡有點悶，辣一下、燙一下會舒服很多。','把今天的煩躁拌進飯裡，一口吃掉。'],宵夜:['深夜放縱型','規矩先放一邊，現在只想要香的、鹹的、罪惡的。','夜還長，先吃再說。'],甜點飲料:['獎勵自己型','你不是餓，是值得一點甜的。','今天辛苦了，這一口算你的。']};
+const R={飯:['踏實補給型','你需要的不是驚喜，是熟悉又吃得飽的安心感。','先把自己餵飽，其他事情晚點再說。'],麵:['慢慢回血型','有點累了，熱熱的一份最能把你接回來。','不用說話，低頭慢慢吃就好。'],火鍋:['需要溫度型','你想要的是熱氣和陪伴，吃著吃著心就鬆了。','今天適合聽食物滋滋作響、冒著白煙。'],小吃:['自由探索型','不想被一道菜綁住，這個吃一點、那個吃一點最開心。','跟著味道走，今天的路線你自己決定。'],早餐:['重新開機型','簡單、熟悉、有香氣，讓今天重來一次。','別想太複雜，好好吃一份就能修好很多事。'],日式:['安靜享受型','你想要乾淨俐落的味道，和一點自己的空間。','今天適合找個安靜的位子，慢慢吃。'],韓式:['釋放壓力型','心裡有點悶，來點味道重的會舒服很多。','把今天的煩躁大口吃掉。'],宵夜:['深夜放縱型','規矩先放一邊，現在只想要香的、鹹的、罪惡的。','夜還長，先吃再說。'],甜點飲料:['獎勵自己型','你不是餓，是值得一點甜的。','今天辛苦了，這一口算你的。']};
+// 每一型對應多種料理，結果從裡面挑最近沒出現過的
+const DISH={飯:['飯','便當','港式','熱炒','健康餐'],麵:['麵','牛肉麵','越式','水餃鍋貼'],火鍋:['火鍋','燒烤','鐵板燒','牛排'],小吃:['小吃','炸物','水餃鍋貼'],早餐:['早餐','早午餐','咖啡店'],日式:['日式','義式','海鮮'],韓式:['韓式','泰式','印度','美式'],宵夜:['宵夜','炸物','燒烤','熱炒'],甜點飲料:['蛋糕','冰品豆花','手搖飲','咖啡店','點心']};
 // 以日期決定當天題目：和前一天比，每一種題型都一定換題；再測一次也一樣
 function rng(n){return()=>{n=n+0x6D2B79F5|0;let x=Math.imul(n^n>>>15,1|n);x^=x+Math.imul(x^x>>>7,61|x);return((x^x>>>14)>>>0)/4294967296}}
 const mix=(l,f)=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
@@ -299,17 +301,23 @@ function paper(d,n){
  return mix(BANK.map((b,i)=>{const q=b[at[i]+1];return[q[0],...mix(b[0].map((w,j)=>[q[j+1],w]),f)]}),f);
 }
 let qDay=dayNo(),qTry=0,Q=paper(qDay,0);
-const ALSO={飯:['便當','港式','健康餐'],麵:['牛肉麵','越式','水餃鍋貼'],火鍋:['燒烤','鐵板燒','熱炒'],小吃:['炸物','水餃鍋貼','冰品豆花'],早餐:['早午餐','咖啡店','點心'],日式:['義式','海鮮','咖啡店'],韓式:['泰式','印度','美式'],宵夜:['炸物','燒烤','熱炒'],甜點飲料:['蛋糕','冰品豆花','手搖飲']};
 let ans=[];
-function judge(a,h=new Date().getHours()){const p=Object.fromEntries(FOOD.map(f=>[f,0]));a.forEach((x,i)=>{for(const[k,v]of Object.entries(Q[i][x+1][1]))p[k]+=v});
- if(h<5||h>=14)p.早餐=-1;if(h>=5&&h<20)p.宵夜=-1;return FOOD.map(f=>[f,p[f]+Math.random()*.5]).sort((x,y)=>y[1]-x[1]).map(x=>x[0])}
+// 分數除以每型的平均得分，避免出題多的型佔便宜；上次和上上次的型會降分
+const AVG=Object.fromEntries(FOOD.map(f=>[f,BANK.reduce((s,b)=>s+b[0].reduce((x,w)=>x+(w[f]||0),0)/4,0)]));
+function judge(a,h=new Date().getHours(),past=[]){
+ const p=Object.fromEntries(FOOD.map(f=>[f,0]));a.forEach((x,i)=>{for(const[k,v]of Object.entries(Q[i][x+1][1]))p[k]+=v});
+ const l=FOOD.filter(f=>!(f==='早餐'&&(h<5||h>=14))&&!(f==='宵夜'&&h>=5&&h<20)).map(f=>[f,(p[f]/AVG[f]+.3+Math.random()*.5)*(past.at(-1)?.t===f?.35:past.at(-2)?.t===f?.65:1)]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
+ const old=past.slice(-6).map(x=>x.d),used=[],get1=f=>{const o=DISH[f].filter(d=>!used.includes(d)),n=o.filter(d=>!old.includes(d)),c=n.length?n:o,d=c[Math.floor(Math.random()*c.length)];used.push(d);return d};
+ const dish=get1(l[0]),second=get1(l[1]);return{type:l[0],dish,second,also:[l[0],l[1],l[2]].map(get1)};
+}
 let quizRes=null;
 function drawQuiz(){
  if(qDay!==dayNo()&&(!ans.length||ans.length===Q.length)){qDay=dayNo();qTry=0;ans=[];Q=paper(qDay,0)}
  const i=ans.length;
  if(i<Q.length){quizRes=null;$('qz').innerHTML=`<div class="bar"><i style="width:${(i+1)/Q.length*100}%"></i></div><p class="s">第 ${i+1} 題，共 ${Q.length} 題，憑直覺選就好${i?'':'。題目每天都會換'}</p><h2>${Q[i][0]}</h2>${Q[i].slice(1).map((o,j)=>`<button class="opt" data-o="${j}">${o[0]}</button>`).join('')}${i?'<button data-q="back" style="background:none">上一題</button>':''}`;return}
- quizRes??=judge(ans);const[a,b]=quizRes;
- $('qz').innerHTML=`<div class="res"><p>你現在是「${R[a][0]}」</p><b>${a==='甜點飲料'?'甜點<br>飲料':a}</b><p>${R[a][1+(qDay+qTry)%2]}</p></div><button class="main" data-q="near" data-f="${a}">找附近的${a}</button><button data-q="box" data-f="${a}">用盲盒抽一家${a}</button><button data-q="near" data-f="${b}">第二順位：找附近的${b}</button><h3>也適合現在的你</h3><div class="row">${ALSO[a].map(x=>`<button data-q="near" data-f="${x}">${x}</button>`).join('')}</div><button data-q="again" style="background:none">換一組題目再測</button><p class="s">明天會有新的題目。測驗只是好玩，幫你做決定用的。</p>`;
+ if(!quizRes){const past=get('eat-quiz',[]);quizRes=judge(ans,undefined,past);put('eat-quiz',[...past,{t:quizRes.type,d:quizRes.dish}].slice(-6))}
+ const{type,dish:a,second:b,also}=quizRes;
+ $('qz').innerHTML=`<div class="res"><p>你現在是「${R[type][0]}」</p><b>${a.length>3?a.slice(0,2)+'<br>'+a.slice(2):a}</b><p>${R[type][1+(qDay+qTry)%2]}</p></div><button class="main" data-q="near" data-f="${a}">找附近的${a}</button><button data-q="box" data-f="${a}">用盲盒抽一家${a}</button><button data-q="near" data-f="${b}">第二順位：找附近的${b}</button><h3>也適合現在的你</h3><div class="row">${also.map(x=>`<button data-q="near" data-f="${x}">${x}</button>`).join('')}</div><button data-q="again" style="background:none">換一組題目再測</button><p class="s">明天會有新的題目。連續測會盡量給你不一樣的結果。測驗只是好玩，幫你做決定用的。</p>`;
 }
 function go(t){tab=t;for(const b of $('nav').children){const on=b.dataset.t===t;on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$(b.dataset.t).hidden=!on}if(t==='log')drawLog();if(t==='set')drawSet();if(t==='quiz')drawQuiz();scrollTo(0,0)}
 
